@@ -1,0 +1,8 @@
+.env
+env/
+__pycache__/
+inf1900_db/
+*.pyc
+*.db
+.DS_Store
+Thumbs.db
