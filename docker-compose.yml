@@ -1,0 +1,22 @@
+services:
+  # Étape 1 (à la demande) : scraper le site du cours et construire la base vectorielle
+  ingest:
+    build: .
+    command: python src/ingest.py
+    env_file: .env
+    volumes:
+      - chroma_data:/app/inf1900_db
+    profiles: ["ingest"]
+
+  # Étape 2 : l'application Streamlit
+  app:
+    build: .
+    env_file: .env
+    ports:
+      - "8501:8501"
+    volumes:
+      - chroma_data:/app/inf1900_db
+    restart: unless-stopped
+
+volumes:
+  chroma_data:

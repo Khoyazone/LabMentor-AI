@@ -1,0 +1,13 @@
+.git
+.gitignore
+.env
+env/
+venv/
+__pycache__/
+*.pyc
+*.db
+inf1900_db/
+test/
+README.md
+.DS_Store
+Thumbs.db
